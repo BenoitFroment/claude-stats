@@ -1,4 +1,5 @@
 import { exec } from 'child_process'
+import { userInfo } from 'os'
 import { promisify } from 'util'
 
 const execPromise = promisify(exec)
@@ -7,7 +8,7 @@ export class MacOSKeychainAccess {
   private serviceName = 'Claude Code-credentials'
   private accountName: string
 
-  constructor(accountName: string = 'maol') {
+  constructor(accountName: string = userInfo().username) {
     this.accountName = accountName
   }
 
